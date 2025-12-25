@@ -1,0 +1,8 @@
+<seelog minlevel="debug">
+    <outputs formatid="main">
+        <file path="/home/yang/Desktop/GO_projects/Go_learning/seelog/app.log" />
+    </outputs>
+    <formats>
+        <format id="main" format="%LEVEL %Time  %File %FuncShort %Line %Msg"/>
+    </formats>
+</seelog>
