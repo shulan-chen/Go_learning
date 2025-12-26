@@ -5,8 +5,8 @@ import (
 	ginlearning "go_learing/ginLearning"
 	"go_learing/injiAndPc"
 	"go_learing/kafka"
+	loglearning "go_learing/log-learning"
 	"go_learing/redis"
-	"go_learing/seelog"
 	"go_learing/zkhelper"
 	"go_learing/zookeeper"
 	"time"
@@ -55,7 +55,9 @@ func testRedis() {
 	redis.Start()
 }
 func testSeelog() {
-	seelog.Start()
+	loglearning.StartMiotlog()
+
+	loglearning.Start()
 }
 
 func testInji() {
@@ -64,7 +66,14 @@ func testInji() {
 func testGin() {
 	ginlearning.Start()
 }
+func testZkhelper() {
+	zkhelper.Start()
+}
 
 func main() {
-	zkhelper.Start()
+	go zookeeper.StartProvider("192.168.31.100:2000", "127.0.0.1:8080")
+	time.Sleep(time.Second * 3)
+
+	zookeeper.StartCenteredConfig()
+
 }

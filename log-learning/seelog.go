@@ -1,4 +1,4 @@
-package seelog
+package loglearning
 
 import (
 	"log"
